@@ -7,8 +7,8 @@
 
 <p align="center">
   <a href="#"><img src="https://img.shields.io/badge/Paper-TBA-b31b1b.svg" alt="Paper"></a>
-  <a href="https://huggingface.co/datasets/anonymous17711771/timelychat"><img src="https://img.shields.io/badge/Dataset-HuggingFace-yellow.svg" alt="Dataset"></a>
-  <a href="https://huggingface.co/anonymous17711771/timer-3b"><img src="https://img.shields.io/badge/Model-HuggingFace-blue.svg" alt="Model"></a>
+  <a href="https://huggingface.co/datasets/seongbo/timelychat"><img src="https://img.shields.io/badge/Dataset-HuggingFace-yellow.svg" alt="Dataset"></a>
+  <a href="https://huggingface.co/seongbo/timer-3b"><img src="https://img.shields.io/badge/Model-HuggingFace-blue.svg" alt="Model"></a>
 </p>
 
 This is the official repository for the paper **"From *what to respond* to *when to respond*: Timely Response Generation for Open-domain Dialog Agents"**.
@@ -42,12 +42,12 @@ Our approach enables TIMER to:
 - 7.5 average turns per conversation
 - Realistic time intervals ranging from minutes to hours
 
-TimelyChat dataset is available on [🤗 HuggingFace Datasets Hub](https://huggingface.co/datasets/anonymous17711771/timelychat).
+TimelyChat dataset is available on [🤗 HuggingFace Datasets Hub](https://huggingface.co/datasets/seongbo/timelychat).
 
 ```python
 from datasets import load_dataset
 
-dataset = load_dataset("anonymous17711771/timelychat")
+dataset = load_dataset("seongbo/timelychat")
 ```
 
 ## 🤖 Model Checkpoint
@@ -57,13 +57,13 @@ TIMER-3B is a 3B parameter model for timely response generation that is:
 - Fine-tuned on the augmented training set of TimelyChat
 - Capable of predicting response delay and generating time-conditioned responses
 
-TIMER-3B is available on [🤗 HuggingFace Model Hub](https://huggingface.co/anonymous17711771/timer-3b).
+TIMER-3B is available on [🤗 HuggingFace Model Hub](https://huggingface.co/seongbo/timer-3b).
 
 ```python
 from transformers import AutoModel, AutoTokenizer
 
-model = AutoModel.from_pretrained("anonymous17711771/timer-3b")
-tokenizer = AutoTokenizer.from_pretrained("anonymous17711771/timer-3b")
+model = AutoModel.from_pretrained("seongbo/timer-3b")
+tokenizer = AutoTokenizer.from_pretrained("seongbo/timer-3b")
 ```
 
 ## 📈 Evaluation Metrics
@@ -162,7 +162,7 @@ pip install -r requirements.txt
 
 ```bash
 python evaluate_turn-level.py --model-type hf \
-    --model-name anonymous17711771/timer-3b \
+    --model-name seongbo/timer-3b \
     --task time \
     --icl-method zeroshot \
     --save-results \
@@ -173,7 +173,7 @@ python evaluate_turn-level.py --model-type hf \
 
 ```bash
 python evaluate_turn-level.py --model-type hf \
-    --model-name anonymous17711771/timer-3b \
+    --model-name seongbo/timer-3b \
     --task response \
     --icl-method zeroshot \
     --save-results
@@ -183,7 +183,7 @@ python evaluate_turn-level.py --model-type hf \
 
 ```bash
 python evaluate_dialog-level.py --model-type hf \
-    --model-name anonymous17711771/timer-3b \
+    --model-name seongbo/timer-3b \
     --simulator gpt-4o \
     --num-turns 10
 ```
@@ -191,7 +191,7 @@ python evaluate_dialog-level.py --model-type hf \
 ### LLM-as-a-Judge
 
 ```bash
-python laaj.py --task turn-level --model-name anonymous17711771/timer-3b
+python laaj.py --task turn-level --model-name seongbo/timer-3b
 ```
 
 ## 📄 Citation
