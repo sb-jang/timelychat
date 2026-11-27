@@ -101,7 +101,7 @@ def main():
     torch.multiprocessing.set_start_method("spawn")
 
     # Load data
-    data = load_dataset("seongbo/timelychat", split="eval")
+    data = load_dataset("seongbo/timelychat", split="test")
 
     # Load model
     model_config = {
